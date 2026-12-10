@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { PageProps } from './$types';
-	let { token }: PageProps = $props();
+	let { data }: PageProps = $props();
 </script>
 
-<h1>Login complete. Token: {token}</h1>
+<h1>Login complete. Token: {data.token}</h1>
