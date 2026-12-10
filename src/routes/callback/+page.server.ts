@@ -10,7 +10,7 @@ export async function load({ url, cookies }: PageServerLoadEvent) {
   const code = url.searchParams.get("code");
   const txn = cookies.get('txn');
 
-  const res = await fetch('https://login.bvsr27.dev/auth/oidc/callback', {
+  const res = await fetch('https://api.bvsr27.dev/auth/oidc/callback', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ state, code, txn }),

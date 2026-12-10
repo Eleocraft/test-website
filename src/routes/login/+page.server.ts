@@ -6,10 +6,10 @@ const OidcLoginResponse = z.object({ auth_url: z.string(), txn: z.string() });
 type OidcLoginResponse = z.infer<typeof OidcLoginResponse>;
 
 export async function load({ cookies }: PageServerLoadEvent) {
-  const res = await fetch('https://login.bvsr27.dev/auth/oidc/login', {
+  const res = await fetch('https://api.bvsr27.dev/auth/oidc/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ redirect_url: 'https://test.bvsr27.dev/callback' }),
+    body: JSON.stringify({ redirect_url: 'https://login.bvsr27.dev/callback' }),
   });
   const oidcLoginResponse = OidcLoginResponse.parse(await res.json());
 
