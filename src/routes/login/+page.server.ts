@@ -15,5 +15,5 @@ export async function load({ cookies }: PageServerLoadEvent) {
 
   cookies.set('txn', oidcLoginResponse.txn);
   
-  redirect(302, oidcLoginResponse.auth_url);
+  redirect(302, oidcLoginResponse.auth_url, { external: true });
 }
