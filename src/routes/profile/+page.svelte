@@ -5,7 +5,7 @@
 </script>
 
 <div class="content-div">
-  <h1>Hi! {data.name}</h1>
+  <h1>Hello {data.name}</h1>
   
   <p>
     Your username is {data.username}

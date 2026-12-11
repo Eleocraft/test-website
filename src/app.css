@@ -144,11 +144,6 @@ mark {
 /* ============================================================
    Shared layout utilities
    ============================================================ */
-.horizontal-flex {
-  display: flex;
-  align-items: center;
-}
-
 .content-div {
   /* in-content links use the accent colour */
   --color-link: var(--color-link-accent);
@@ -156,12 +151,6 @@ mark {
   height: 100%;
   margin: auto;
   justify-content: center;
-}
-
-.image {
-  width: 100%;
-  height: auto;
-  border-radius: 1rem;
 }
 
 /* ============================================================
