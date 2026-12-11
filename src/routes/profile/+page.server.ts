@@ -1,4 +1,5 @@
 import { get } from "#lib/api.ts";
+import { error } from "@sveltejs/kit";
 import type { PageServerLoadEvent } from "../login/$types";
 import { z } from 'zod';
 
@@ -9,5 +10,9 @@ export async function load({ cookies }: PageServerLoadEvent) {
 
   const profileResponse = await get('/profile/info', responseSchema, sid);
 
-  return profileResponse;
+  if (!profileResponse.ok) {
+    error(400, profileResponse.error.message)
+  }
+
+  return profileResponse.value;
 }

@@ -1,21 +1,27 @@
 import type { Actions } from './$types';
-import { redirect } from '@sveltejs/kit';
+import { fail, redirect } from '@sveltejs/kit';
 import { post } from '#lib/api.ts';
 import { z } from 'zod';
 
-const responseSchema = z.object({ auth_url: z.string(), txn: z.string() });
+const REDIRECT_URL = 'https://login.bvsr27.dev/auth/callback';
+
+const RESPONSE_SCHEMA = z.object({ auth_url: z.url(), txn: z.string() });
 
 export const actions = {
 	login_oidc: async ({ cookies }) => {
     const body = JSON.stringify({
-      redirect_url: 'https://login.bvsr27.dev/auth/callback'
+      redirect_url: REDIRECT_URL
     });
 
-    const oidcLoginResponse = await post('/auth/oidc/login', responseSchema, body);
+    const oidcLoginResponse = await post('/auth/oidc/login', RESPONSE_SCHEMA, body);
 
-    cookies.set('txn', oidcLoginResponse.txn);
+    if (!oidcLoginResponse.ok) {
+      return fail(400, oidcLoginResponse.error);
+    }
+
+    cookies.set('txn', oidcLoginResponse.value.txn);
     
-    redirect(303, oidcLoginResponse.auth_url, { external: true });
+    redirect(303, oidcLoginResponse.value.auth_url, { external: true });
   },
   login_local: async (_) => {
   },

@@ -1,10 +1,10 @@
 import type { PageServerLoadEvent } from "./$types";
-import { redirect } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
 import { post } from '#lib/api.ts';
 import { z } from 'zod';
 import { setSession } from "#lib/sessions.ts";
 
-const responseSchema = z.object({ token: z.string() });
+const RESPONSE_SCHEMA = z.object({ token: z.string() });
 
 export async function load({ url, cookies }: PageServerLoadEvent) {
   const state = url.searchParams.get("state");
@@ -13,11 +13,15 @@ export async function load({ url, cookies }: PageServerLoadEvent) {
 
   let body = JSON.stringify({ state, code, txn });
 
-  const oidcCallbackResponse = await post('/auth/oidc/callback', responseSchema, body);
+  const oidcCallbackResponse = await post('/auth/oidc/callback', RESPONSE_SCHEMA, body);
+
+  if (!oidcCallbackResponse.ok) {
+    error(400, oidcCallbackResponse.error.message)
+  }
 
   // Create new session
   const id = crypto.randomUUID();
-  setSession(id, { token: oidcCallbackResponse.token });
+  setSession(id, { token: oidcCallbackResponse.value.token });
   cookies.set('sid', id);
   
   redirect(303, '/profile');
